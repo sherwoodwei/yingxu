@@ -379,7 +379,7 @@ function vMine(){const n=Object.keys(mem.rd).length,c=k=>Object.keys(mem[k]).len
   <div class="g" style="margin-top:26px">${cell("data-about","關於這個 app")}</div>`}
 const LISTS={nt:["筆記",k=>cell(`data-nt="${k}"`,`<span class="cl">${esc(mem.nt[k])}</span><small>${esc(full(k))}</small>`),"讀聖經時點一節，就可以寫筆記。"],hl:["畫線",k=>cell(`data-ref="${k}"`,`<span class="cl">${esc(clean(k))}</span><small>${esc(full(k))}</small>`),"讀聖經時點一節，就可以畫線。"],fav:["收藏的應許",k=>item(+k.split("|")[0]),"看到喜歡的應許，可以按收藏。"]};
 const list=async k=>{try{await loadBible()}catch(e){}const[t,f,e]=LISTS[k];push(page({up:1,title:t,render:()=>{const ks=Object.keys(mem[k]).filter(x=>k==="fav"?P[+x.split("|")[0]]:parse(x)).reverse();return`<h1 class="big">${t}</h1>`+(ks.length?`<div class="g">${ks.map(f).join("")}</div>`:`<p class="nil">${e}</p>`)}}))};
-const about=()=>push(page({up:1,title:"關於這個 app",render:()=>`<h1 class="big">關於這個 app</h1><div class="g"><div class="bl"><div class="lab">經文</div><p class="ex">經文是信望愛資訊文化藝術基金會的《FHL和合本》，以 1919 年和合本為底本，採 GNU 自由文件授權條款（GFDL）授權。這裡拿掉了原文編號。</p></div><div class="bl"><div class="lab">背景說明</div><p class="ex">背景說明由 Claude 整理，再請另外兩家 AI 查過，參考的是一般學界的看法，不是哪個教會的官方解釋。</p></div></div>
+const about=()=>push(page({up:1,title:"關於這個 app",render:()=>`<h1 class="big">關於這個 app</h1><div class="g"><div class="bl"><div class="lab">經文</div><p class="ex">經文是信望愛資訊文化藝術基金會的《FHL和合本》，以 1919 年和合本為底本，採 GNU 自由文件授權條款（GFDL）授權。這裡拿掉了原文編號，並對照 eBible 的公版上帝版和 1919 年官話和合本，修正了 49 節。</p></div><div class="bl"><div class="lab">背景說明</div><p class="ex">背景說明由 Claude 整理，再請另外兩家 AI 查過，參考的是一般學界的看法，不是哪個教會的官方解釋。</p></div></div>
   <div class="g"><a class="c" style="text-decoration:none" href="https://bible.fhl.net/" target="_blank" rel="noopener"><span class="t">信望愛聖經工具</span></a><a class="c" style="text-decoration:none" href="https://www.gnu.org/licenses/fdl-1.3.html" target="_blank" rel="noopener"><span class="t">GFDL 條款</span></a></div>`}));
 const ROOT={today:()=>page({title:"今天",render:vToday}),read:readPage,pair:()=>page({title:"應許",render:vPair}),mine:()=>page({title:"我的",render:vMine})};
 
@@ -472,7 +472,7 @@ document.addEventListener("focusout",()=>setTimeout(()=>{if(scrollY||document.do
 document.addEventListener("change",async e=>{if(e.target.id!=="imp"||!e.target.files[0])return;try{const j=JSON.parse(await e.target.files[0].text());for(const k of["hl","nt","fav","done","rd"])if(j[k]&&typeof j[k]==="object")for(const[x,v]of Object.entries(j[k]))if((k!=="hl"&&k!=="nt")||parse(x))mem[k][x]=k==="nt"?String(v):1;save();redraw();readers().forEach(r=>r.again());toast("讀回來了")}catch(x){toast("這不是備份檔")}});
 
 /* 開啟：先畫「今天」，整本聖經在後面載入 */
-function loadBible(){return ready||(ready=fetch("bible-9b9dc39f84.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{j.forEach((c,i)=>B[i].c=c)}).catch(e=>{ready=null;throw e}))}
+function loadBible(){return ready||(ready=fetch("bible-7697e19f21.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{j.forEach((c,i)=>B[i].c=c)}).catch(e=>{ready=null;throw e}))}
 let stale=false,hid=0;
 document.addEventListener("visibilitychange",()=>{const rd=tabs.read.st[0];if(document.hidden){hid=Date.now();rd&&rd.rd.mark();return}
   if(stale&&Date.now()-hid>6e5&&!S.classList.contains("on"))return location.reload();
